@@ -17,7 +17,10 @@ public class TicketController {
     }
 
     @PostMapping("/summarize")
-    public String summarize(@RequestBody String ticketText) {
-        return summaryService.summarize(ticketText);
+    public String summarize(@RequestBody SummaryRequest request) {
+        return summaryService.summarize(
+                request.ticketText(),
+                request.loyaltyTier(),
+                request.region());
     }
 }

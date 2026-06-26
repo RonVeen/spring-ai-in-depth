@@ -17,10 +17,19 @@ public class TicketSummaryService {
         this.ticketSummaryClient = ticketSummaryClient;
     }
 
-    public String summarize(String ticketText) {
+    public String summarize(String ticketText, String loyaltyTier, String region) {
         ChatResponse response = ticketSummaryClient
                 .prompt()
-                .user(ticketText)
+                .user(u -> u
+                        .text("""
+                                The customer is a {loyaltyTier} tier member in {region}.
+
+                                Ticket:
+                                {ticketText}
+                                """)
+                        .param("loyaltyTier", loyaltyTier)
+                        .param("region", region)
+                        .param("ticketText", ticketText))
                 .call()
                 .chatResponse();
 
